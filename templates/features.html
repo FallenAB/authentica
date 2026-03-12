@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Authentica</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #0a1628; color: white; overflow-x: hidden; }
+        /* Navbar - shared */
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); z-index: 1000; padding: 1rem 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8em; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500; transition: all 0.3s; position: relative; }
+        .nav-links a:hover { color: #667eea; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: linear-gradient(135deg, #667eea, #764ba2); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .cta-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 0.8rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102,126,234,0.4); }
+        /* Blobs & Stars */
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; animation: float 20s infinite ease-in-out; }
+        .blob1 { width: 500px; height: 500px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); top: -200px; left: -200px; animation-delay: 0s; }
+        .blob2 { width: 400px; height: 400px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); bottom: -150px; right: -150px; animation-delay: 5s; }
+        .blob3 { width: 350px; height: 350px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 10s; }
+        @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(50px,-50px) scale(1.1); } 66% { transform: translate(-50px,50px) scale(0.9); } }
+        .star { position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; animation: twinkle 3s infinite; }
+        @keyframes twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+        /* Hero */
+        .hero { height: 100vh; display: flex; align-items: center; position: relative; }
+        .hero-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center; }
+        .hero h1 { font-size: 3.5em; font-weight: 700; background: linear-gradient(135deg, #667eea 0%, #f093fb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; animation: fadeInUp 1s ease; }
+        .hero p { font-size: 1.3em; opacity: 0.9; margin-bottom: 3rem; animation: fadeInUp 1s ease 0.2s both; }
+        /* Feature Grid */
+        .features { padding: 100px 0; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { font-size: 2.5em; text-align: center; margin-bottom: 4rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .feature-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 20px; padding: 2.5rem; border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s; cursor: pointer; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2, #f093fb); transform: scaleX(0); transition: transform 0.4s; }
+        .feature-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 50px rgba(102,126,234,0.3); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon { width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2em; transition: all 0.3s; }
+        .feature-card:hover .feature-icon { transform: rotate(360deg) scale(1.1); box-shadow: 0 0 30px rgba(102,126,234,0.6); }
+        .feature-title { font-size: 1.5em; font-weight: 600; margin-bottom: 1rem; }
+        .feature-desc { opacity: 0.9; line-height: 1.6; }
+        /* Interactive Demo */
+        .demo-section { padding: 100px 20px; background: rgba(255,255,255,0.02); text-align: center; }
+        .demo-slider { max-width: 800px; margin: 3rem auto; position: relative; }
+        .slider-item { position: absolute; opacity: 0; transform: scale(0.8); transition: all 0.8s; }
+        .slider-item.active { opacity: 1; transform: scale(1); }
+        .slider-control { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: white; font-size: 2em; padding: 1rem; border-radius: 50%; cursor: pointer; transition: all 0.3s; z-index: 10; }
+        .slider-control:hover { background: rgba(102,126,234,0.6); transform: translateY(-50%) scale(1.1); }
+        .prev { left: -50px; } .next { right: -50px; }
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5em; } .features-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+
